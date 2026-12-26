@@ -65,7 +65,7 @@ body{background:#35101d}
 .ls{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;background:#fbeeb4;border:3px double #c99b4a;padding:15px 8px 12px}
 .pg.r .ls{box-shadow:inset 24px 0 24px -20px #0004}.pg.l .ls{box-shadow:inset -24px 0 24px -20px #0004}
 .pg b{position:absolute;z-index:1;font:600 19px/34px "Readex Pro",sans-serif;background:#f2ead9;color:#2a0c17;border:2px solid #c99b4a;border-radius:7px;padding:0 18px;box-shadow:0 1px 3px #0005}
-.pg .j{top:2px;right:52px}.pg .s{top:2px;left:52px}.pg .f{bottom:-1px;left:50%;transform:translateX(-50%);line-height:25px;padding:0 14px;font-size:17px}
+.pg .j{top:2px;right:52px}.pg .s{top:2px;left:52px}.pg .side{top:0;left:50%;transform:translateX(-50%);background:#b3163f;color:#fff;font-size:24px;line-height:38px;padding:0 20px}.pg .f{bottom:-1px;left:50%;transform:translateX(-50%);line-height:25px;padding:0 14px;font-size:17px}
 .ln{flex:1 1 0;min-height:0;display:flex;align-items:stretch;white-space:nowrap;max-height:66px}
 .ln .w{flex:auto;display:flex;align-items:center;justify-content:center;padding:0 .11em}
 .ln.ce{justify-content:center}.ln.ce .w{flex:none}
@@ -203,7 +203,7 @@ function openMus({p,x}){mu={...mu,p,x,two:true};$('mus').showModal();drawMus()}
 // o: {x: الآية الحالية, hid: (n,i)=>مخفية؟, H: ارتفاع الصفحة}
 function pageEl(p,o){
   const f=el('div','pg '+(p%2?'r':'l')),q=L[p-1],first=q[1]<4?A[0]:ayaAt(q[1]),b=el('div','ls');f.style.height=o.H+'px';
-  f.append(el('b','j','الجزء '+q[0]),el('b','s','سورة '+Q[first.s-1][1]),b,el('b','f',p));
+  f.append(el('b','j','الجزء '+q[0]),el('b','s','سورة '+Q[first.s-1][1]),el('b','side',p%2?'يمين':'يسار'),b,el('b','f',p));
   slots(p).forEach(l=>{const d=el('div','ln');
     if(l.h){d.className='ln sh';d.append(el('span','','سورة '+Q[l.h-1][1]))}
     else if(l.bas){d.className='ln ce';d.append(el('span','w',BAS))}
