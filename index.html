@@ -102,9 +102,9 @@ function wsvg(i){const w=W[i];let k='',r='';for(let j=1;j<w.length;j+=3){const g
 const FS=.0295,LS=.011,TI=['var(--pink)','var(--green)','var(--yel)'];
 function lab(i,x,y){const L=LB[i];let o='';L.forEach((e,j)=>{const up=(L.length-1-j)*8.5;o+=typeof e==='string'?`<text x="${x}" y="${y-up}" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.500">${e}</text>`:`<g transform="translate(${x-e[0]*LS/2} ${y-up}) scale(${LS})">${e[1]}</g>`});return o}
 function page(p){
-  const d=P[p-1],R=p%2===1,H=1020,fx=20,tx=fx+(R?30:0),tw=530;let o='',cov={},txt={};
+  const d=P[p-1],R=p%2===1,H=1020,fx=20,tx=fx+(R?0:30),tw=530;let o='',cov={},txt={};
   o+=`<rect width="600" height="${H}" fill="url(#fr)"/><rect x="1" y="1" width="598" height="${H-2}" fill="none" stroke="var(--gold)" stroke-width="2"/>`;
-  o+=`<g transform="translate(${R?20:550} 20)"><rect width="30" height="${H-40}" fill="url(#sp)" stroke="var(--gold)" stroke-width="2"/></g>`; // زينة جهة التجليد
+  o+=`<g transform="translate(${R?550:20} 20)"><rect width="30" height="${H-40}" fill="url(#sp)" stroke="var(--gold)" stroke-width="2"/></g>`; // الزينة على الحافة الخارجية: يمين اليمنى ويسار اليسرى
   o+=`<rect x="${tx}" y="20" width="${tw}" height="${H-40}" fill="var(--yel)" stroke="var(--gold)" stroke-width="2"/>`;
   const x0=tx+1,x1=tx+tw-1,key=(s,a)=>s+':'+a;
   d.L.forEach((l,i)=>{ // خلفية الأقسام
@@ -123,7 +123,7 @@ function page(p){
   for(const id in txt)o+=`<g class="a" data-a="${id}">${txt[id]}${cov[id]||''}${E}`;
   const car=(x,t,w)=>`<g><rect x="${x-w/2}" y="3" width="${w}" height="33" rx="7" fill="#f4ead2" stroke="var(--gold)" stroke-width="2"/><text x="${x}" y="27" text-anchor="middle" font-size="22">${t}</text></g>`;
   const jn='الجزء '+JN[d.j-1],sn='سورة '+SU[d.s-1][1],jw=jn.length*8.6+28,sw=sn.length*9.5+28;
-  o+=R?car(570-sw/2,sn,sw)+car(64+jw/2,jn,jw):car(30+sw/2,sn,sw)+car(536-jw/2,jn,jw);
+  o+=R?car(536-sw/2,sn,sw)+car(30+jw/2,jn,jw):car(64+sw/2,sn,sw)+car(570-jw/2,jn,jw);
   o+=`<rect x="272" y="${H-27}" width="56" height="25" rx="6" fill="#f4ead2" stroke="var(--gold)" stroke-width="2"/><text x="300" y="${H-8}" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700" font-size="18">${p}</text>`;
   if(S.mark===p)o+=`<path d="M${R?500:72} 0h28v92l-14-14-14 14z" fill="var(--red)" stroke="#fff3d6" stroke-width="1.500"/>`;
   return o}
@@ -165,6 +165,8 @@ $('pgo').onclick=()=>{const p=parseInt($('pg').value);if(p)jump(p)};$('pg').onke
 (async()=>{try{
   let n=0;const get=async f=>{const r=await fetch(f);if(!r.ok)throw f;const rd=r.body.getReader(),b=[];for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;$('pct').textContent=' '+(n/1048576).toFixed(1)+' م.ب'}return JSON.parse(await new Blob(b).text())};
   [P,W,G,LB,SU]=await Promise.all(['pages','words','glyphs','labels','surahs'].map(f=>get(f+'.json')));
+  // pages.json مصفوف والزينة جهة التجليد؛ نزيح النص 30 وحدة لأن الزينة صارت على الحافة الخارجية
+  P.forEach((d,i)=>{const dx=i%2?30:-30;d.L.forEach(l=>{(l.w||[]).forEach(w=>w[1]+=dx);(l.m||[]).forEach(m=>m[1]+=dx);(l.l||[]).forEach(q=>q[1]+=dx);(l.s||[]).forEach(q=>{q[2]+=dx;q[3]+=dx})})});
   const sp={},jp={};P.forEach((d,i)=>{d.L.forEach(l=>{if(l.h)sp[l.h]??=i+1+(d.L[d.L.length-1]===l?1:0)});jp[d.j]??=i+1});
   $('jz').innerHTML=JN.map((_,i)=>`<button data-p="${jp[i+1]}">${i+1}</button>`).join('');
   $('su').innerHTML=SU.map(s=>`<button data-p="${sp[s[0]]}"><span>${s[0]}. ${s[1]}</span><small>${sp[s[0]]}</small></button>`).join('');
