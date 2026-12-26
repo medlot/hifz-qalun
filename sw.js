@@ -1,5 +1,9 @@
-const C='qalun-2',F=['./','qalun.json','layout.json','qaloon.woff2','manifest.webmanifest','icon-192.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+const C='qalun-3',F=['./','qalun.json','layout.json','qaloon.woff2','manifest.webmanifest','icon-192.png'];
+const get=u=>new Request(u,{cache:'reload'});
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(get))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
-  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(n=>{if(n.ok||n.type==='opaque'){const k=n.clone();caches.open(C).then(c=>c.put(e.request,k))}return n})))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
+  const keep=n=>{if(n.ok||n.type==='opaque'){const k=n.clone();caches.open(C).then(c=>c.put(r.mode==='navigate'?'./':r,k))}return n};
+  // الصفحة: الأحدث من الشبكة، ثم المحفوظ عند انقطاعها
+  if(r.mode==='navigate'){const t=new Promise((_,x)=>setTimeout(x,3000));e.respondWith(Promise.race([fetch(r,{cache:'no-cache'}),t]).then(keep).catch(()=>caches.match('./')));return}
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(keep)))});
