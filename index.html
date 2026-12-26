@@ -67,7 +67,7 @@ summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open]
 <h2>الأجزاء</h2><div class="juz" id="jz"></div><h2>السور</h2><div class="su" id="su"></div>
 <p class="src">النص والخط: مصحف قالون، مجمع الملك فهد لطباعة المصحف الشريف. حدود الأسطر من بيانات مصحف المدينة. الأحكام محسوبة آليًا على رواية قالون، مع قصر المنفصل أو توسطه وإسكان ميم الجمع، فراجعها مع شيخ متقن.</p>
 </div></dialog>
-<dialog id="st" aria-label="قصة الصفحة"><div><div class="nav"><button id="sp">السابقة</button><b id="sn"></b><button id="sx">التالية</button></div><div id="sb"></div><button class="b" id="sc" style="width:100%;margin-top:10px">إغلاق</button></div></dialog>
+<dialog id="st" aria-label="قصة الصفحة"><div><div class="nav"><button id="sv">السابقة</button><b id="sn"></b><button id="sx">التالية</button></div><div id="sb"></div><button class="b" id="sc" style="width:100%;margin-top:10px">إغلاق</button></div></dialog>
 <dialog id="ru" aria-label="أحكام الكلمة"><div><div id="rw"></div><ul id="rl"></ul><button class="b" id="rx" style="width:100%;margin-top:8px">إغلاق</button></div></dialog>
 <script>
 {
@@ -179,7 +179,7 @@ async function fill(box,list){ // معنى كل آية
   list.forEach(([s,n])=>{const q=el('p','ay');q.append(el('b','',n+'. '),clean(t[s-1][n-1]));box.append(q)})}
 let sp_=1;
 function story(p){
-  sp_=p;const d=ST[p],b=$('sb'),ay=pageAyat(p);b.replaceChildren();$('sn').textContent='سورة '+SU[P[p-1].s-1][1]+'، صفحة '+p;$('sp').disabled=p<2;$('sx').disabled=p>603;
+  sp_=p;const d=ST[p],b=$('sb'),ay=pageAyat(p);b.replaceChildren();$('sn').textContent='سورة '+SU[P[p-1].s-1][1]+'، صفحة '+p;$('sv').disabled=p<2;$('sx').disabled=p>603;
   const part=(h,t,c)=>{if(h)b.append(el('h3','',h));b.append(el('p',c||'',t))};
   const row=(label,rng,list,col,open)=>{const x=el('details'),m=el('summary');x.style.background=col;m.append(el('i','',rng),label);x.append(m);x.addEventListener('toggle',()=>{if(x.open)fill(x,list)});b.append(x);if(open)x.open=true};
   if(d){
@@ -195,7 +195,7 @@ function story(p){
   b.append(el('p','src',(d?'القصة والخطوات تلخيص كتبه Claude للمساعدة على الفهم والحفظ، وليست تفسيرًا معتمدًا. ':'')+'معاني الآيات من تفسير الجلالين، وترقيمها على رواية قالون.'));
   if(!$('st').open)$('st').showModal();$('st').scrollTop=0}
 $('bs').onclick=()=>{const l=cur(),p=+book.children[l].dataset.p;story(two?(S.p===p+1?p+1:p):p);document.activeElement.blur()};
-$('sp').onclick=()=>{go(sp_-1);story(sp_-1)};$('sx').onclick=()=>{go(sp_+1);story(sp_+1)};$('sc').onclick=()=>$('st').close();
+$('sv').onclick=()=>{go(sp_-1);story(sp_-1)};$('sx').onclick=()=>{go(sp_+1);story(sp_+1)};$('sc').onclick=()=>$('st').close();
 function meaning(s,n){const d=ST[+Object.keys(ST).find(p=>P[p-1].s===s&&ST[p].k.some(k=>n>=k[0]&&n<=k[1]))],k=d&&d.k.find(k=>n>=k[0]&&n<=k[1]);
   $('rw').replaceChildren(el('h2','','سورة '+SU[s-1][1]+'، الآية '+n));$('rl').replaceChildren();const li=el('li');if(k)li.append(el('b','',k[2]));$('rl').append(li);fill(li,[[s,n]]);$('ru').showModal()}
 $('rx').onclick=()=>$('ru').close();
